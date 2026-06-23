@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrategia Comercial — Julio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #ff2f12;
+    --pink: #ff0094;
+    --cyan: #0cc0df;
+    --dark: #1a1a1a;
+    --gray: #f5f5f5;
+    --gray2: #ececec;
+    --text: #222;
+    --muted: #666;
+    --border: #e0e0e0;
+    --white: #ffffff;
+    --grad: linear-gradient(135deg, #ff2f12, #ff0094);
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f8f8f8;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    padding: 36px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: var(--grad);
+    opacity: 0.12;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .logo {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-meta {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .header-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .header-title span {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: #999;
+    margin-top: 6px;
+  }
+
+  /* SELECTOR */
+  .selector-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .selector-inner {
+    display: flex;
+    gap: 0;
+    max-width: 900px;
+  }
+  .tab-btn {
+    padding: 18px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, border-color 0.2s;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--dark); }
+  .tab-btn.active {
+    color: var(--dark);
+    border-bottom-color: var(--pink);
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 48px 80px;
+  }
+
+  /* PERFIL LABEL */
+  .perfil-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--grad);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  /* CONTEXTO */
+  .contexto {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+  }
+  .contexto h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+  .contexto p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  /* CALENDARIO */
+  .cal-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+  }
+  .cal-section h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 20px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #bbb;
+    padding: 4px 0 8px;
+  }
+  .cal-day {
+    min-height: 64px;
+    border-radius: 8px;
+    padding: 6px 7px;
+    border: 1.5px solid transparent;
+    background: var(--gray);
+    position: relative;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    transition: transform 0.15s;
+  }
+  .cal-day:hover { transform: scale(1.04); }
+  .cal-day.empty { background: transparent; border-color: transparent; pointer-events: none; }
+  .cal-day.weekend .day-n { color: #bbb; }
+  .cal-day.feriado { background: #fff3e0; border-color: #ffb74d; }
+  .cal-day.mundial { background: #e8f5e9; border-color: #66bb6a; }
+  .cal-day.amigo { background: #fce4ec; border-color: #f48fb1; }
+  .cal-day.equipate { background: #e3f2fd; border-color: #64b5f6; }
+  .cal-day.receso { background: #f3e5f5; border-color: #ba68c8; }
+  .cal-day.final-m { background: #fff9c4; border-color: #ffd54f; }
+  .cal-day.multi-equipate-amigo { background: linear-gradient(135deg, #fce4ec 50%, #e3f2fd 50%); border-color: #ce93d8; }
+  .day-n { font-size: 12px; font-weight: 700; display: block; margin-bottom: 2px; }
+  .day-tag {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .tag-mundial { color: #2e7d32; }
+  .tag-amigo { color: #ad1457; }
+  .tag-equipate { color: #1565c0; }
+  .tag-receso { color: #6a1b9a; }
+  .tag-feriado { color: #e65100; }
+  .tag-final { color: #f57f17; }
+
+  /* LEYENDA */
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .ley-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .ley-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    border: 1.5px solid;
+    flex-shrink: 0;
+  }
+
+  /* ACCIONES */
+  .acciones-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 20px;
+  }
+  .accion {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .accion-header {
+    padding: 20px 28px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .accion-nombre {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .accion-fechas {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--grad);
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .accion-body {
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .accion-block h4 {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 8px;
+  }
+  .accion-block p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .accion-block.full { grid-column: 1 / -1; }
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .tag-prod {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    background: var(--gray2);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+  .nota-paralelo {
+    background: #fff8e1;
+    border-left: 3px solid #ffd54f;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #795548;
+    font-weight: 500;
+    margin-top: 14px;
+    grid-column: 1 / -1;
+  }
+  .accion-receso .accion-header { border-left: 4px solid #ba68c8; }
+  .accion-mundial .accion-header { border-left: 4px solid #66bb6a; }
+  .accion-amigo .accion-header { border-left: 4px solid #f48fb1; }
+  .accion-equipate .accion-header { border-left: 4px solid #64b5f6; }
+
+  /* CIERRE */
+  .cierre {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 36px;
+    color: #fff;
+  }
+  .cierre h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .cierre p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #999;
+  }
+
+  /* HIDDEN */
+  .perfil-content { display: none; }
+  .perfil-content.visible { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Impulse Agency</div>
+    <div class="header-meta">Propuesta estratégica</div>
+  </div>
+  <div class="header-title">Estrategia Comercial<br><span>Julio 2026</span></div>
+  <div class="header-sub">Retail Hogar · Propuesta para revisión y aprobación del cliente</div>
+</div>
+
+<div class="selector-wrap">
+  <div class="selector-inner">
+    <button class="tab-btn active" onclick="switchTab('electro')">Electro &amp; Tecnología</button>
+    <button class="tab-btn" onclick="switchTab('hogar')">Hogar Completo</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ===== ELECTRO & TECNOLOGÍA ===== -->
+  <div class="perfil-content visible" id="tab-electro">
+
+    <div class="perfil-label">Electro &amp; Tecnología</div>
+
+    <div class="contexto">
+      <h2>Contexto del mes</h2>
+      <p>Julio es el mes más frío del año y uno de los de menor movimiento comercial en el calendario tradicional. Sin embargo, presenta oportunidades concretas: el receso de invierno concentra a las familias en sus hogares, el Mundial 2026 mantiene el fervor colectivo con Argentina clasificada, y el Día del Amigo es una fecha de regalo accesible. Nuestro trabajo es anticiparnos a estos momentos y proponer acciones que conviertan el contexto en ventas reales.</p>
+    </div>
+
+    <div class="cal-section">
+      <h2>Calendario de julio</h2>
+      <div class="cal-grid">
+        <div class="cal-dow">Lun</div>
+        <div class="cal-dow">Mar</div>
+        <div class="cal-dow">Mié</div>
+        <div class="cal-dow">Jue</div>
+        <div class="cal-dow">Vie</div>
+        <div class="cal-dow">Sáb</div>
+        <div class="cal-dow">Dom</div>
+
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day mundial"><span class="day-n">1</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">2</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">3</span><span class="day-tag tag-mundial">⚽ 16avos</span></div>
+        <div class="cal-day mundial weekend"><span class="day-n">4</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial weekend"><span class="day-n">5</span><span class="day-tag tag-mundial">Mundial</span></div>
+
+        <div class="cal-day mundial"><span class="day-n">6</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">7</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">8</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day feriado"><span class="day-n">9</span><span class="day-tag tag-feriado">Feriado</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">10</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">11</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">12</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">13</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">14</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">15</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">16</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">17</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day amigo weekend"><span class="day-n">18</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day final-m weekend"><span class="day-n">19</span><span class="day-tag tag-final">🏆 Final</span><span class="day-tag tag-amigo">Amigo</span></div>
+
+        <div class="cal-day amigo receso"><span class="day-n">20</span><span class="day-tag tag-amigo">Amigo</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">21</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">22</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">23</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">24</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso weekend"><span class="day-n">25</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso weekend"><span class="day-n">26</span><span class="day-tag tag-receso">Receso</span></div>
+
+        <div class="cal-day receso"><span class="day-n">27</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">28</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">29</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">30</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">31</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+      </div>
+      <div class="leyenda">
+        <div class="ley-item"><div class="ley-dot" style="background:#e8f5e9;border-color:#66bb6a;"></div> Mundial</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fff3e0;border-color:#ffb74d;"></div> Feriado largo</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#e3f2fd;border-color:#64b5f6;"></div> Invierno — Equipate</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fce4ec;border-color:#f48fb1;"></div> Día del Amigo</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fff9c4;border-color:#ffd54f;"></div> Final del Mundial</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#f3e5f5;border-color:#ba68c8;"></div> Invierno — Receso</div>
+      </div>
+    </div>
+
+    <div class="acciones-title">Acciones propuestas</div>
+
+    <div class="accion accion-mundial">
+      <div class="accion-header">
+        <div class="accion-nombre">Mundial</div>
+        <div class="accion-fechas">Mié 1 — Mié 8 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>Argentina ya está clasificada a los 16avos de final y juega el viernes 3. El Mundial genera un momento colectivo de alto consumo audiovisual: la gente busca la mejor pantalla y el mejor sonido para vivir los partidos. Es una ventana corta pero de alta intención de compra.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Urgencia de compra asociada a la experiencia de ver el partido. Posicionar el local como el lugar donde equiparse para el Mundial antes del fin de semana largo.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Televisores</span>
+            <span class="tag-prod">Barras de sonido</span>
+            <span class="tag-prod">Parlantes</span>
+            <span class="tag-prod">Streaming / Smart TV</span>
+            <span class="tag-prod">Combos electro</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">⚡ Esta acción puede extenderse más allá del 8/7 según el avance de Argentina en el torneo. Lo evaluamos en conjunto sobre la marcha.</div>
+      </div>
+    </div>
+
+    <div class="accion accion-equipate">
+      <div class="accion-header">
+        <div class="accion-nombre">Invierno en casa — Equipate</div>
+        <div class="accion-fechas">Lun 13 — Vie 17 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>La semana previa al receso es el último momento en que las familias están en modo compra antes de desconectarse. El frío está en su punto más alto y la necesidad de equiparse para pasar las vacaciones de invierno en casa es real y urgente.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Compra anticipada de calefacción antes del receso. Posicionar la acción como "llegá al receso bien equipado": que nada te falte cuando estés en casa.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Estufas eléctricas</span>
+            <span class="tag-prod">Calorventores</span>
+            <span class="tag-prod">Calefactores a gas</span>
+            <span class="tag-prod">Termotanques eléctricos</span>
+            <span class="tag-prod">Pequeños electrodomésticos</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">⚡ Esta campaña corre en paralelo con Día del Amigo. Son mensajes y segmentaciones separadas en Meta Ads.</div>
+      </div>
+    </div>
+
+    <div class="accion accion-amigo">
+      <div class="accion-header">
+        <div class="accion-nombre">Día del Amigo</div>
+        <div class="accion-fechas">Lun 13 — Lun 20 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>El 20 de julio es el Día del Amigo en Argentina, una fecha de regalo simple y accesible. No es una ocasión de grandes inversiones, sino de detalles: el foco está en productos de precio bajo a medio que sean fáciles de regalar.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Tráfico de regalo de bajo umbral de decisión. Mostrar que el local tiene opciones para todos los presupuestos y que regalar tecnología no tiene que ser caro.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Auriculares</span>
+            <span class="tag-prod">Accesorios de celular</span>
+            <span class="tag-prod">Parlantes portátiles</span>
+            <span class="tag-prod">Pequeños electro</span>
+            <span class="tag-prod">Celulares de entrada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accion accion-receso">
+      <div class="accion-header">
+        <div class="accion-nombre">Invierno en casa — Receso</div>
+        <div class="accion-fechas">Lun 20 — Vie 31 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>Durante el receso, la gente está en casa y con más tiempo libre. El tráfico físico baja, pero la audiencia digital está disponible. Es un buen momento para mantener presencia de marca con un mensaje de confort y necesidad de invierno.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Continuidad de ventas en un período de baja actividad. El tono es más tranquilo: no urgencia, sino recordatorio de que el frío sigue y el local tiene lo que necesitás.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Calefacción eléctrica</span>
+            <span class="tag-prod">Termotanques</span>
+            <span class="tag-prod">Entretenimiento en casa</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">📋 Esta acción la definimos en detalle con vos, en base a lo que saben de cómo se comporta julio en años anteriores.</div>
+      </div>
+    </div>
+
+    <div class="cierre">
+      <h3>¿Cómo seguimos?</h3>
+      <p>Esta es nuestra propuesta para julio. Nos interesa tu devolución: si hay acciones que ajustar, productos que agregar o quitar, o fechas que mover. Una vez que lo aprobemos en conjunto, avanzamos con el calendario de contenidos y la configuración de las campañas en Meta Ads.</p>
+    </div>
+
+  </div>
+  <!-- FIN ELECTRO -->
+
+  <!-- ===== HOGAR COMPLETO ===== -->
+  <div class="perfil-content" id="tab-hogar">
+
+    <div class="perfil-label">Hogar Completo</div>
+
+    <div class="contexto">
+      <h2>Contexto del mes</h2>
+      <p>Julio es el mes más frío del año y uno de los de menor movimiento comercial en el calendario tradicional. Sin embargo, presenta oportunidades concretas: el frío intensifica la necesidad de colchones y calefacción, el receso de invierno concentra a las familias en sus hogares, el Mundial mantiene el fervor colectivo con Argentina clasificada, y el Día del Amigo es una fecha de regalo accesible. Nuestro trabajo es anticiparnos a estos momentos y proponer acciones que conviertan el contexto en ventas reales.</p>
+    </div>
+
+    <div class="cal-section">
+      <h2>Calendario de julio</h2>
+      <div class="cal-grid">
+        <div class="cal-dow">Lun</div>
+        <div class="cal-dow">Mar</div>
+        <div class="cal-dow">Mié</div>
+        <div class="cal-dow">Jue</div>
+        <div class="cal-dow">Vie</div>
+        <div class="cal-dow">Sáb</div>
+        <div class="cal-dow">Dom</div>
+
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day mundial"><span class="day-n">1</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">2</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">3</span><span class="day-tag tag-mundial">⚽ 16avos</span></div>
+        <div class="cal-day mundial weekend"><span class="day-n">4</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial weekend"><span class="day-n">5</span><span class="day-tag tag-mundial">Mundial</span></div>
+
+        <div class="cal-day mundial"><span class="day-n">6</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">7</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day mundial"><span class="day-n">8</span><span class="day-tag tag-mundial">Mundial</span></div>
+        <div class="cal-day feriado"><span class="day-n">9</span><span class="day-tag tag-feriado">Feriado</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">10</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">11</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+        <div class="cal-day feriado weekend"><span class="day-n">12</span><span class="day-tag tag-feriado">Fin sem.</span></div>
+
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">13</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">14</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">15</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">16</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day multi-equipate-amigo"><span class="day-n">17</span><span class="day-tag tag-equipate">Equipate</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day amigo weekend"><span class="day-n">18</span><span class="day-tag tag-amigo">Amigo</span></div>
+        <div class="cal-day final-m weekend"><span class="day-n">19</span><span class="day-tag tag-final">🏆 Final</span><span class="day-tag tag-amigo">Amigo</span></div>
+
+        <div class="cal-day amigo receso"><span class="day-n">20</span><span class="day-tag tag-amigo">Amigo</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">21</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">22</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">23</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">24</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso weekend"><span class="day-n">25</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso weekend"><span class="day-n">26</span><span class="day-tag tag-receso">Receso</span></div>
+
+        <div class="cal-day receso"><span class="day-n">27</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">28</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">29</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">30</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day receso"><span class="day-n">31</span><span class="day-tag tag-receso">Receso</span></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+      </div>
+      <div class="leyenda">
+        <div class="ley-item"><div class="ley-dot" style="background:#e8f5e9;border-color:#66bb6a;"></div> Mundial</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fff3e0;border-color:#ffb74d;"></div> Feriado largo</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#e3f2fd;border-color:#64b5f6;"></div> Invierno — Equipate</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fce4ec;border-color:#f48fb1;"></div> Día del Amigo</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#fff9c4;border-color:#ffd54f;"></div> Final del Mundial</div>
+        <div class="ley-item"><div class="ley-dot" style="background:#f3e5f5;border-color:#ba68c8;"></div> Invierno — Receso</div>
+      </div>
+    </div>
+
+    <div class="acciones-title">Acciones propuestas</div>
+
+    <div class="accion accion-mundial">
+      <div class="accion-header">
+        <div class="accion-nombre">Mundial</div>
+        <div class="accion-fechas">Mié 1 — Mié 8 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>Argentina juega los 16avos el viernes 3. El Mundial no es solo un evento deportivo: es una excusa para renovar el espacio donde se vive. La gente quiere ver los partidos bien, y eso implica una pantalla grande, buen sonido y un living cómodo.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Compra impulsada por el contexto mundialista: tanto la pantalla como el espacio. Posicionar el local como el lugar donde armar el rincón del partido ideal.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Televisores</span>
+            <span class="tag-prod">Barras de sonido</span>
+            <span class="tag-prod">Sillones y sofás</span>
+            <span class="tag-prod">Muebles de living</span>
+            <span class="tag-prod">Combos electro</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">⚡ Esta acción puede extenderse más allá del 8/7 según el avance de Argentina en el torneo. Lo evaluamos en conjunto sobre la marcha.</div>
+      </div>
+    </div>
+
+    <div class="accion accion-equipate">
+      <div class="accion-header">
+        <div class="accion-nombre">Invierno en casa — Equipate</div>
+        <div class="accion-fechas">Lun 13 — Vie 17 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>La semana previa al receso es el último momento de compra activa. El frío está en su punto más alto: la gente siente la necesidad de un colchón mejor, más calor, y más confort en casa. Es el momento donde la intención de compra es más alta en estas categorías.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Compra anticipada antes del receso. El mensaje apunta a llegar cómodo y equipado a las vacaciones de invierno: buen colchón, calefacción, y todo lo que hace que quedarse en casa valga la pena.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Colchones y sommiers</span>
+            <span class="tag-prod">Almohadas y ropa de cama</span>
+            <span class="tag-prod">Estufas y calefactores</span>
+            <span class="tag-prod">Calorventores</span>
+            <span class="tag-prod">Lavarropas</span>
+            <span class="tag-prod">Pequeños electrodomésticos</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">⚡ Esta campaña corre en paralelo con Día del Amigo. Son mensajes y segmentaciones separadas en Meta Ads.</div>
+      </div>
+    </div>
+
+    <div class="accion accion-amigo">
+      <div class="accion-header">
+        <div class="accion-nombre">Día del Amigo</div>
+        <div class="accion-fechas">Lun 13 — Lun 20 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>El 20 de julio es el Día del Amigo, una fecha de regalo simple y accesible. No es una ocasión de grandes inversiones: el foco está en productos de precio bajo a medio que sean fáciles de regalar y que cualquiera pueda comprar sin pensarlo demasiado.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Tráfico de regalo accesible. Mostrar que en el local hay opciones para todos los presupuestos: desde un detalle de bazar hasta un textil o accesorio de cocina. La amplitud del catálogo es una ventaja en esta fecha.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Textiles y blanquería</span>
+            <span class="tag-prod">Almohadas</span>
+            <span class="tag-prod">Bazar y cocina</span>
+            <span class="tag-prod">Pequeños electrodomésticos</span>
+            <span class="tag-prod">Accesorios del hogar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accion accion-receso">
+      <div class="accion-header">
+        <div class="accion-nombre">Invierno en casa — Receso</div>
+        <div class="accion-fechas">Lun 20 — Vie 31 de julio</div>
+      </div>
+      <div class="accion-body">
+        <div class="accion-block">
+          <h4>Por qué lo proponemos</h4>
+          <p>Durante el receso, la gente está en casa y con más tiempo libre. El tráfico físico baja, pero la audiencia digital está disponible. Es un buen momento para mantener presencia con un mensaje de confort: el frío sigue, y estar bien en casa importa.</p>
+        </div>
+        <div class="accion-block">
+          <h4>Qué queremos generar</h4>
+          <p>Continuidad de ventas en un período de baja actividad. El tono es más tranquilo: no urgencia, sino invitación a aprovechar el receso para renovar lo que hace falta en el hogar.</p>
+        </div>
+        <div class="accion-block full">
+          <h4>Categorías recomendadas</h4>
+          <div class="tags-list">
+            <span class="tag-prod">Colchones y sommiers</span>
+            <span class="tag-prod">Calefacción</span>
+            <span class="tag-prod">Muebles</span>
+            <span class="tag-prod">Ropa de cama</span>
+          </div>
+        </div>
+        <div class="nota-paralelo">📋 Esta acción la definimos en detalle con vos, en base a lo que saben de cómo se comporta julio en años anteriores.</div>
+      </div>
+    </div>
+
+    <div class="cierre">
+      <h3>¿Cómo seguimos?</h3>
+      <p>Esta es nuestra propuesta para julio. Nos interesa tu devolución: si hay acciones que ajustar, productos que agregar o quitar, o fechas que mover. Una vez que lo aprobemos en conjunto, avanzamos con el calendario de contenidos y la configuración de las campañas en Meta Ads.</p>
+    </div>
+
+  </div>
+  <!-- FIN HOGAR -->
+
+</div>
+
+<script>
+function switchTab(perfil) {
+  document.querySelectorAll('.perfil-content').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + perfil).classList.add('visible');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
